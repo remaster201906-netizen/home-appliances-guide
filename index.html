@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리집 가전 8종 설명서</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #111214;
+    --on-key: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    padding: 4px 2px 16px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 18px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .thumb-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: var(--fill);
+    width: 76px;
+    height: 76px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex: 0 0 auto;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .thumb-btn:active { transform: scale(.97); }
+  .thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .title-block {
+    min-width: 0;
+    flex: 1;
+  }
+  .cat {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin-bottom: 3px;
+  }
+  .name {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .model {
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.35;
+  }
+  .facts {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .fact-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .fact-val {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--fill);
+    color: var(--text);
+    transition: transform 120ms ease-out;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / .82);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 680px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 76vh;
+    border-radius: 16px;
+    display: block;
+  }
+  .lightbox-cap {
+    color: #FFFFFF;
+    font-size: 14px;
+    text-align: center;
+  }
+  .lightbox-close {
+    appearance: none;
+    border: 0;
+    background: #FFFFFF;
+    color: #111214;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>우리집 가전 8종 설명서</h1>
+    <p class="subtitle">사진을 누르면 크게 볼 수 있고, 아래 버튼에서 공식 설명서와 사용 가이드를 바로 열 수 있어요.</p>
+  </header>
+
+  <div class="filters" role="group" aria-label="공간별 필터">
+    <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 8</button>
+    <button class="chip" type="button" data-filter="kitchen" aria-pressed="false">주방 4</button>
+    <button class="chip" type="button" data-filter="living" aria-pressed="false">생활·청소 3</button>
+    <button class="chip" type="button" data-filter="iot" aria-pressed="false">월패드 1</button>
+  </div>
+
+  <main class="grid" id="grid">
+    <article class="card" data-cat="kitchen">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/01-lg-dishwasher.jpg" data-cap="LG 디오스 식기세척기 (DUE1BGL8.AKOR)">
+          <img src="images/01-lg-dishwasher.jpg" alt="LG 디오스 식기세척기">
+        </button>
+        <div class="title-block">
+          <div class="cat">주방</div>
+          <h2 class="name">LG 디오스 식기세척기</h2>
+          <div class="model">DUE1BGL8.AKOR · 12인용 빌트인</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">기본 사용법</span>
+          <span class="fact-val">일반 오염은 1시간 코스 권장, 식기세척기 전용 세제+린스 사용 시 건조력이 좋아져요.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">단축 버튼</span>
+          <span class="fact-val">버튼 잠금(예약 3초) · Wi-Fi 연결(원격 3초)</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://www.lge.co.kr/product/dishwashers/due1bgle" target="_blank" rel="noopener">제품 페이지</a>
+        <a class="btn primary" href="https://gscs-b2c.lge.com/open/downloadFile?fileId=47eEeOZ5yQ3pVzw1uosMxg" target="_blank" rel="noopener">공식 설명서 PDF</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="kitchen">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/02-lg-purifier.jpg" data-cap="LG 퓨리케어 듀얼 정수기 (WU923AS 계열)">
+          <img src="images/02-lg-purifier.jpg" alt="LG 퓨리케어 듀얼 정수기">
+        </button>
+        <div class="title-block">
+          <div class="cat">주방</div>
+          <h2 class="name">LG 퓨리케어 듀얼 정수기</h2>
+          <div class="model">WU923AS (WU903AS 계열)</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">듀얼 출수구</span>
+          <span class="fact-val">오른쪽은 냉·온·정수(120·250·500ml 정량출수), 왼쪽은 과일·채소·도마용 클린세척수예요.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">주의 및 관리</span>
+          <span class="fact-val">클린세척수는 마시지 말고 세척 후 정수로 헹구세요. 출수구 살균은 물양 3초 후 출수 버튼.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://www.lge.co.kr/product/water-purifiers/wu923as" target="_blank" rel="noopener">제품 페이지</a>
+        <a class="btn primary" href="https://www.lge.co.kr/story/user-guide/water-purifiers-dual-guide" target="_blank" rel="noopener">사용법 영상 가이드</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="kitchen">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/03-cuckoo-dishwasher.jpg" data-cap="쿠쿠 더 슬림 식기세척기 (CDW-D0620TWE)">
+          <img src="images/03-cuckoo-dishwasher.jpg" alt="쿠쿠 더 슬림 식기세척기">
+        </button>
+        <div class="title-block">
+          <div class="cat">주방</div>
+          <h2 class="name">쿠쿠 더 슬림 식기세척기</h2>
+          <div class="model">CDW-D0620TWE · 6인용 카운터탑</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">기본 사용법</span>
+          <span class="fact-val">반드시 식기세척기 전용 세제만 넣고, 완료 후 자동 문 열림+열풍 건조가 작동해요.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">단축 버튼 · 참고</span>
+          <span class="fact-val">버튼 잠금/해제(고온 살균+예약 동시 3초). 필터 아래 소량 잔수(약 30ml)는 정상이에요.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://fixperts.co.kr/products/cuckoo-cdw-d0620twe" target="_blank" rel="noopener">설명서·에러코드</a>
+        <a class="btn primary" href="https://www.cuckoo.co.kr/searchWord?filter=&searchWord=cdw&sort=0" target="_blank" rel="noopener">쿠쿠 공식 매뉴얼</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="kitchen">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/05-cuckoo-induction.jpg" data-cap="쿠쿠 AI 트리플 프리존 3구 인덕션 (CIR-KS301FB 계열)">
+          <img src="images/05-cuckoo-induction.jpg" alt="쿠쿠 AI 트리플 프리존 3구 인덕션">
+        </button>
+        <div class="title-block">
+          <div class="cat">주방</div>
+          <h2 class="name">쿠쿠 AI 트리플 프리존 인덕션</h2>
+          <div class="model">CIR-KS301FB / CIR-KS302FB 계열 · 3구</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">화구 구성</span>
+          <span class="fact-val">왼쪽 FREE ZONE은 큰 냄비·그릴용 연결 화구, 오른쪽은 물·라면·AI 끓어넘침 방지 지원.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">주요 기능</span>
+          <span class="fact-val">BALANCE(교차가열로 눌어붙음 감소) · 버튼 잠금(자물쇠 3초). IH 전용 자성 용기만 사용해요.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.cuckoo.co.kr/mall/productView?productNo=10102" target="_blank" rel="noopener">쿠쿠 공식 페이지</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="living">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/04-roborock.jpg" data-cap="로보락 Qrevo 시리즈 로봇청소기">
+          <img src="images/04-roborock.jpg" alt="로보락 로봇청소기">
+        </button>
+        <div class="title-block">
+          <div class="cat">생활·청소</div>
+          <h2 class="name">로보락 Qrevo 시리즈 로봇청소기</h2>
+          <div class="model">Qrevo / Qrevo Pro (QR1PES 계열)</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">상단 버튼</span>
+          <span class="fact-val">전원 길게 눌러 켜기/끄기, 짧게 눌러 청소 · 홈 짧게 눌러 도크 복귀, 길게 눌러 부분 청소.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">앱 연결</span>
+          <span class="fact-val">상단 커버를 열고 두 버튼을 3초간 함께 누르면 Wi-Fi가 초기화돼요. 바닥면 라벨에서 세부 모델 확인 가능.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://support.roborock.com/hc/ko-kr/article_attachments/900002925446" target="_blank" rel="noopener">한국어 기본 안내</a>
+        <a class="btn primary" href="https://support.roborock.com/hc/en-us/articles/46137766975001-Roborock-Qrevo-Pro-CE-DE-EN-ES-FI-FR-IT-NL-NO-PL-SE-User-Manual" target="_blank" rel="noopener">Qrevo Pro 매뉴얼</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="living">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/07-lg-styler.jpg" data-cap="LG 트롬 스타일러 오브제컬렉션 (S3 계열)">
+          <img src="images/07-lg-styler.jpg" alt="LG 트롬 스타일러 오브제컬렉션">
+        </button>
+        <div class="title-block">
+          <div class="cat">생활·청소</div>
+          <h2 class="name">LG 트롬 스타일러 오브제컬렉션</h2>
+          <div class="model">S3 계열 · 슬림 3+1벌</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">코스 활용</span>
+          <span class="fact-val">스타일링 · 고급의류 · 스팀살균 · 섬세건조. 실내제습은 문을 45° 이상 열고 2시간/4시간 선택.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">단축 버튼</span>
+          <span class="fact-val">버튼 잠금(섬세건조+예약 3초) · 급수통/배수통 수위를 수시로 비워 주세요.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://gscs-manual.lge.com/DFZ/MFL71831219/ko-kr/topics/topic_26.html" target="_blank" rel="noopener">코스별 웹 매뉴얼</a>
+        <a class="btn primary" href="https://gscs-b2c.lge.com/open/downloadFile?fileId=GhI1DFTUhQZMKDuxKgw" target="_blank" rel="noopener">공식 설명서 PDF</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="living">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/08-lg-airpurifier.jpg" data-cap="LG 퓨리케어 360° 공기청정기 Hit (AS153HWWC)">
+          <img src="images/08-lg-airpurifier.jpg" alt="LG 퓨리케어 360 공기청정기 Hit">
+        </button>
+        <div class="title-block">
+          <div class="cat">생활·청소</div>
+          <h2 class="name">LG 퓨리케어 360° 공기청정기 Hit</h2>
+          <div class="model">AS153HWWC (AS153HWWF.AKOR) · 50㎡</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">표시등 · 모드</span>
+          <span class="fact-val">공기질 4단계(파랑 좋음 → 초록 → 주황 → 빨강 매우나쁨). 밤에는 취침모드로 조용히 운전해요.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">필터 관리</span>
+          <span class="fact-val">겉면 극세필터는 월 1회 청소기로 먼지 제거, 내부 360° V필터는 약 1년 주기로 교체해요.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://www.lge.co.kr/product/air-purifier/as153hwwc-akor1" target="_blank" rel="noopener">LG 공식 페이지·FAQ</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="iot">
+      <div class="card-head">
+        <button class="thumb-btn" type="button" data-img="images/06-commax-wallpad.jpg" data-cap="코맥스 홈IoT 월패드 (CAV-1000YD 계열)">
+          <img src="images/06-commax-wallpad.jpg" alt="코맥스 홈IoT 월패드">
+        </button>
+        <div class="title-block">
+          <div class="cat">월패드</div>
+          <h2 class="name">코맥스 홈IoT 월패드</h2>
+          <div class="model">CAV-1000YD 계열 · 우리집IoT</div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">주요 메뉴</span>
+          <span class="fact-val">우리집IoT에서 조명·일괄스위치·가스(잠금 전용)·환기/보일러 제어, 하단에서 현관·통화·외출·엘리베이터 호출.</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">스마트폰 연동</span>
+          <span class="fact-val">월패드 앱스 → 회원가입 후 '코맥스 홈IoT' 앱으로 로그인하면 밖에서도 제어할 수 있어요.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://m.blog.naver.com/commax0401/221329488438" target="_blank" rel="noopener">앱 연동 안내</a>
+        <a class="btn primary" href="https://www.greenhomenet.co.kr/data/CAV-1000YD.pdf" target="_blank" rel="noopener">공식 설명서 PDF</a>
+      </div>
+    </article>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lightbox-cap" id="lb-cap"></div>
+    <button class="lightbox-close" type="button" id="lb-close">닫기</button>
+  </div>
+</div>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.card');
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      cards.forEach((card) => {
+        card.style.display = (f === 'all' || card.dataset.cat === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  const lbClose = document.getElementById('lb-close');
+
+  document.querySelectorAll('.thumb-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      lbImg.src = btn.dataset.img;
+      lbImg.alt = btn.dataset.cap;
+      lbCap.textContent = btn.dataset.cap;
+      lb.classList.add('open');
+    });
+  });
+
+  lbClose.addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb) lb.classList.remove('open');
+  });
+</script>
+</body>
+</html>
